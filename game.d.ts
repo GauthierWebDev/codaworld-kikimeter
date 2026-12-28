@@ -299,15 +299,15 @@ export interface PanelOptions {
   readonly view: View
   /** Sa place de départ. */
   readonly place?:
-    | 'top-left'
-    | 'top'
-    | 'top-right'
-    | 'left'
-    | 'center'
-    | 'right'
-    | 'bottom-left'
-    | 'bottom'
-    | 'bottom-right'
+  | 'top-left'
+  | 'top'
+  | 'top-right'
+  | 'left'
+  | 'center'
+  | 'right'
+  | 'bottom-left'
+  | 'bottom'
+  | 'bottom-right'
   /** En pixels d'interface, de 60 à 800. 240 si l'on n'en dit rien. */
   readonly width?: number
   /** Quand il se montre. Partout si l'on n'en dit rien. */
@@ -405,13 +405,13 @@ export interface Ground {
 export type Shape =
   | { readonly type: 'line'; readonly points: readonly Spot[]; readonly color?: Color; readonly width?: number }
   | {
-      readonly type: 'circle'
-      readonly x: number
-      readonly z: number
-      readonly radius: number
-      readonly color?: Color
-      readonly isFilled?: boolean
-    }
+    readonly type: 'circle'
+    readonly x: number
+    readonly z: number
+    readonly radius: number
+    readonly color?: Color
+    readonly isFilled?: boolean
+  }
 
 // ------------------------------------------------------------------ Ce qu'on fait
 
@@ -446,4 +446,20 @@ export interface Storage {
 
 declare global {
   const game: Game
+
+  // Le reste de ce qu'un plugin trouve en plus du langage : ni page web, ni Node.
+  interface Console {
+    log(...values: unknown[]): void
+    info(...values: unknown[]): void
+    debug(...values: unknown[]): void
+    warn(...values: unknown[]): void
+    error(...values: unknown[]): void
+  }
+  var console: Console
+  function setTimeout(listener: () => void, delay?: number): number
+  function clearTimeout(timer?: number): void
+  function setInterval(listener: () => void, delay?: number): number
+  function clearInterval(timer?: number): void
+  function queueMicrotask(listener: () => void): void
+  function structuredClone<Value>(value: Value): Value
 }
