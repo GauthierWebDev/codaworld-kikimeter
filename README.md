@@ -1,11 +1,20 @@
 # Compteur de dégâts
 
-Pendant un combat, un panneau classe les combattants par dégâts infligés. Son bouton, dans la barre d’icônes, ouvre le bilan de vos vingt derniers combats.
+Qui frappe le plus fort ? La réponse s’affiche en direct, pendant vos combats.
 
-## Copier cet exemple
+## Pendant un combat
 
-1. Copiez ce dossier à côté de lui-même, sous un autre nom, sans `_` devant.
-2. Changez `plugin.yaml` et `main.js`.
-3. Dans le jeu, ouvrez « Plugins », puis « Sur cette machine », et activez-le.
+Un panneau, en haut à droite, classe les combattants par dégâts infligés : votre camp en bleu, les adversaires en rouge.
 
-Le jeu relit votre dossier chaque fois que vous revenez dans sa fenêtre.
+## Après un combat
+
+Le bouton « Compteur de dégâts », dans la barre d’icônes, ouvre vos vingt derniers combats : victoire ou défaite, et le total de votre camp. Ils sont gardés avec votre personnage.
+
+Vous ne voulez voir que votre camp dans le panneau ? Décochez « Compter aussi les adversaires » dans cette même fenêtre.
+
+## Ce qui est compté
+
+- Le poison revient à celui qui l’a posé.
+- Les coups reçus de son propre camp ne comptent pas.
+- Une invocation a sa propre ligne : ses dégâts ne s’ajoutent pas à ceux de son maître.
+- Si vous quittez un combat avant la fin, seuls les coups que vous avez vus sont comptés.
