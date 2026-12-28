@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": [
+      "ESNext"
+    ],
+    "types": [],
+    "checkJs": true,
+    "strict": true
+  },
+  "typeAcquisition": {
+    "enable": false
+  }
+}
